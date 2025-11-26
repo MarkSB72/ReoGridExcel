@@ -1,0 +1,189 @@
+﻿<Window
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:local="clr-namespace:ReoGridExcelWPF"
+    xmlns:ReoGrid="clr-namespace:unvell.ReoGrid;assembly=unvell.ReoGrid" x:Class="ReoGridExcelWPF.MainWindow"
+    xmlns:hc="https://handyorg.github.io/handycontrol"
+    xmlns:fa="http://schemas.awesome.incremented/wpf/xaml/fontawesome.sharp"
+    mc:Ignorable="d"
+    Background="Transparent"
+    WindowStyle="None"
+    Title="MainWindow" Height="450" Width="800" 
+    WindowStartupLocation="CenterScreen"
+    ResizeMode="CanResize"
+    AllowsTransparency="True">
+    <Border CornerRadius="0" BorderThickness="0" Background="White" Padding="10, 0, 10, 0">
+
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="25"/>
+                <RowDefinition Height="25"/>
+                <RowDefinition Height="65"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="25"/>
+            </Grid.RowDefinitions>
+
+            <!--Control bar-->
+            <StackPanel x:Name="pnlControlBar"
+                                Grid.Row="0"
+                                Orientation="Horizontal"
+                                FlowDirection="RightToLeft"
+                                Background="Transparent"
+                                Margin="0,5,5,0"
+                                MouseLeftButtonDown="PnlControlBar_MouseLeftButtonDown" 
+                        MouseEnter="PnlControlBar_MouseEnter">
+                <Button x:Name="btnClose"
+                                Style="{StaticResource controlButton}"
+                                Tag="{StaticResource color4}" Click="BtnClose_Click">
+                    <fa:IconImage Icon="Xmark" Style="{StaticResource controlButtonIcon}"/>
+                </Button>
+                <Button x:Name="btnMaximize"
+                                Style="{StaticResource controlButton}"
+                                Tag="{StaticResource color6}" Click="BtnMaximize_Click">
+                    <fa:IconImage Icon="Square" Style="{StaticResource controlButtonIcon}"/>
+                </Button>
+                <Button x:Name="btnMinimize"
+                                Style="{StaticResource controlButton}"
+                                Tag="{StaticResource color8}" Click="BtnMinimize_Click">
+                    <fa:IconImage Icon="WindowMinimize" Width="12" Style="{StaticResource controlButtonIcon}"/>
+                </Button>
+            </StackPanel>
+
+            <!--menu-->
+            <Grid Grid.Row="1">
+                <Menu>
+                    <MenuItem Header="File">
+                        <MenuItem Header="Open" Click="MenuItem_Click"/>
+                        <MenuItem Header="Save" Click="MenuItem_Click"/>
+                        <MenuItem Header="Save As" Click="MenuItem_Click"/>
+                        <MenuItem Header="Close"  Click="MenuItem_Click"/>
+                    </MenuItem>
+
+                    <MenuItem Header="Devices">
+                        <MenuItem Header="EXXO">
+                            <RadioButton Content="LIN1" HorizontalAlignment="Left"/>
+                            <RadioButton Content="LIN2" HorizontalAlignment="Left"/>
+                            <RadioButton Content="LIN3" HorizontalAlignment="Left"/>
+                            <RadioButton Content="LIN4" HorizontalAlignment="Left"/>
+                        </MenuItem>
+                    </MenuItem>
+
+                </Menu>
+            </Grid>
+            
+            <!--tool-->
+            <Grid Grid.Row="2">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="4*"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <Grid Grid.Column="0">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="32"/>
+                        <RowDefinition Height="32"/>
+                    </Grid.RowDefinitions>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="32"/>
+                        <ColumnDefinition Width="32"/>
+                        <ColumnDefinition Width="32"/>
+                        <ColumnDefinition Width="32"/>
+                        <ColumnDefinition Width="32"/>
+                        <ColumnDefinition Width="32"/>
+                        <ColumnDefinition Width="32"/>
+                        <ColumnDefinition Width="32"/>
+                        <ColumnDefinition Width="32"/>
+                        <ColumnDefinition Width="32"/>
+                        <ColumnDefinition Width="32"/>
+                        <ColumnDefinition Width="32"/>
+                        <ColumnDefinition Width="32"/>
+                        <ColumnDefinition Width="32"/>
+                        <ColumnDefinition Width="32"/>
+                        <ColumnDefinition Width="32"/>
+                        <ColumnDefinition Width="32"/>
+                        <ColumnDefinition Width="32"/>
+                        <ColumnDefinition Width="32"/>
+                        <ColumnDefinition Width="32"/>
+                        <ColumnDefinition Width="32"/>
+                        <ColumnDefinition Width="32"/>
+                        <ColumnDefinition Width="32"/>
+                        <ColumnDefinition Width="32"/>
+                    </Grid.ColumnDefinitions>
+
+                    <Button Grid.Row="0" Grid.Column="0" Height="32" Width="32" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" Padding="0">
+                        <Button.Background>
+                            <ImageBrush ImageSource="imgs/AlignTableCellMiddleLeftJustHS.PNG"/>
+                        </Button.Background>
+                    </Button>
+
+
+                    <Button Grid.Row="0" Grid.Column="1"  Height="32" Width="32" HorizontalAlignment="Stretch" VerticalAlignment="Stretch">
+                        <Button.Background>
+                            <ImageBrush ImageSource="imgs/AlignTableCellMiddleCenterHS.png"/>
+                        </Button.Background>
+                    </Button>
+                    <Button Grid.Row="0" Grid.Column="2"  Height="32" Width="32" HorizontalAlignment="Stretch" VerticalAlignment="Stretch">
+                        <Button.Background>
+                            <ImageBrush ImageSource="imgs/AlignTableCellMiddleRightHS.png"/>
+                        </Button.Background>
+                    </Button>
+                    <Button Grid.Row="0" Grid.Column="3"  Height="32" Width="32" HorizontalAlignment="Stretch" VerticalAlignment="Stretch">
+                        <Button.Background>
+                            <ImageBrush ImageSource="imgs/AlignLayoutTop.png"/>
+                        </Button.Background>
+                    </Button>
+                    <Button Grid.Row="0" Grid.Column="4"  Height="32" Width="32" HorizontalAlignment="Stretch" VerticalAlignment="Stretch">
+                        <Button.Background>
+                            <ImageBrush ImageSource="imgs/AlignLayoutMiddle.png"/>
+                        </Button.Background>
+                    </Button>
+                    <Button Grid.Row="0" Grid.Column="5"  Height="32" Width="32" HorizontalAlignment="Stretch" VerticalAlignment="Stretch">
+                        <Button.Background>
+                            <ImageBrush ImageSource="imgs/AlignLayoutBottom.png"/>
+                        </Button.Background>
+                    </Button>
+
+                    <Button Grid.Row="1" Grid.Column="0"  Height="32" Width="32" HorizontalAlignment="Stretch" VerticalAlignment="Stretch">
+                        <Button.Background>
+                            <ImageBrush ImageSource="imgs/all_bold.png"/>
+                        </Button.Background>
+                    </Button>
+
+                    <Button Grid.Row="1" Grid.Column="1"  Height="32" Width="32" HorizontalAlignment="Stretch" VerticalAlignment="Stretch">
+                        <Button.Background>
+                            <ImageBrush ImageSource="imgs/all_dash.png"/>
+                        </Button.Background>
+                    </Button>
+
+                    <Button Grid.Row="1" Grid.Column="2"  Height="32" Width="32" HorizontalAlignment="Stretch" VerticalAlignment="Stretch">
+                        <Button.Background>
+                            <ImageBrush ImageSource="imgs/all_solid.png"/>
+                        </Button.Background>
+                    </Button>
+
+                    <Button Grid.Row="1" Grid.Column="3"  Height="32" Width="32" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" Padding="0">
+                        <Button.Background>
+                            <ImageBrush ImageSource="imgs/cell_merge.png"/>
+                        </Button.Background>
+                    </Button>
+
+                    <Button Grid.Row="1" Grid.Column="4"  Height="32" Width="32" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" Padding="0">
+                        <Button.Background>
+                            <ImageBrush ImageSource="imgs/cell_unmerge.png"/>
+                        </Button.Background>
+                    </Button>
+
+
+                </Grid>
+                
+            </Grid>
+
+            <ReoGrid:ReoGridControl Grid.Row="3" Margin="0,0,0,0"
+                                    x:Name="grid"/>
+            
+        </Grid>
+    </Border>
+    
+</Window>

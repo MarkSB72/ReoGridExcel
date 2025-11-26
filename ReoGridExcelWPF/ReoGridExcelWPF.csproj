@@ -1,0 +1,248 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{4D51C6B3-0304-4AB4-A5B4-7081F68ACFCA}</ProjectGuid>
+    <OutputType>WinExe</OutputType>
+    <RootNamespace>ReoGridExcelWPF</RootNamespace>
+    <AssemblyName>ReoGridExcelWPF</AssemblyName>
+    <TargetFrameworkVersion>v4.5</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <ProjectTypeGuids>{60dc8134-eba5-43b8-bcc9-bb4bc16c2548};{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}</ProjectTypeGuids>
+    <WarningLevel>4</WarningLevel>
+    <Deterministic>true</Deterministic>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="Antlr4.Runtime.Standard, Version=4.13.1.0, Culture=neutral, PublicKeyToken=e78b2c5abd1fcb3f, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>bin\Debug\Antlr4.Runtime.Standard.dll</HintPath>
+    </Reference>
+    <Reference Include="FontAwesome.Sharp, Version=6.1.1.0, Culture=neutral, PublicKeyToken=d16d1e4e568ec10f, processorArchitecture=MSIL">
+      <HintPath>..\packages\FontAwesome.Sharp.6.1.1\lib\net45\FontAwesome.Sharp.dll</HintPath>
+    </Reference>
+    <Reference Include="HandyControl, Version=3.5.1.0, Culture=neutral, PublicKeyToken=45be8712787a1e5b, processorArchitecture=MSIL">
+      <HintPath>..\packages\HandyControl.3.5.1\lib\net45\HandyControl.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.ValueTuple, Version=4.0.0.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>bin\Debug\System.ValueTuple.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Xml" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Xaml">
+      <RequiredTargetFramework>4.0</RequiredTargetFramework>
+    </Reference>
+    <Reference Include="unvell.ReoGrid, Version=3.3.1.0, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>bin\Debug\unvell.ReoGrid.dll</HintPath>
+    </Reference>
+    <Reference Include="WindowsBase" />
+    <Reference Include="PresentationCore" />
+    <Reference Include="PresentationFramework" />
+  </ItemGroup>
+  <ItemGroup>
+    <ApplicationDefinition Include="App.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </ApplicationDefinition>
+    <Compile Include="tools\FileHelper.cs" />
+    <Page Include="MainWindow.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Compile Include="App.xaml.cs">
+      <DependentUpon>App.xaml</DependentUpon>
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="MainWindow.xaml.cs">
+      <DependentUpon>MainWindow.xaml</DependentUpon>
+      <SubType>Code</SubType>
+    </Compile>
+    <Page Include="styles\ButtonStyles.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="styles\UIColors.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Properties\AssemblyInfo.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Properties\Resources.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Resources.resx</DependentUpon>
+    </Compile>
+    <Compile Include="Properties\Settings.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Settings.settings</DependentUpon>
+      <DesignTimeSharedInput>True</DesignTimeSharedInput>
+    </Compile>
+    <EmbeddedResource Include="Properties\Resources.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <None Include="packages.config" />
+    <None Include="Properties\Settings.settings">
+      <Generator>SettingsSingleFileGenerator</Generator>
+      <LastGenOutput>Settings.Designer.cs</LastGenOutput>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="App.config" />
+  </ItemGroup>
+  <ItemGroup />
+  <ItemGroup>
+    <Resource Include="imgs\AlignLayoutBottom.png" />
+    <Resource Include="imgs\AlignLayoutMiddle.png" />
+    <Resource Include="imgs\AlignLayoutTop.png" />
+    <Resource Include="imgs\AlignTableCellMiddleCenterHS.png" />
+    <Resource Include="imgs\AlignTableCellMiddleLeftJustHS.PNG" />
+    <Resource Include="imgs\AlignTableCellMiddleRightHS.png" />
+    <Resource Include="imgs\all_bold.png" />
+    <Resource Include="imgs\all_dash.png" />
+    <Resource Include="imgs\all_design.png" />
+    <Resource Include="imgs\all_design_32.png" />
+    <Resource Include="imgs\all_dot.png" />
+    <Resource Include="imgs\all_solid.png" />
+    <Resource Include="imgs\bold.png" />
+    <Resource Include="imgs\bottom_line_bold.png" />
+    <Resource Include="imgs\bottom_line_dash.png" />
+    <Resource Include="imgs\bottom_line_dot.png" />
+    <Resource Include="imgs\bottom_line_solid.png" />
+    <Resource Include="imgs\bounds_bold.png" />
+    <Resource Include="imgs\bounds_dash.png" />
+    <Resource Include="imgs\bounds_dot.png" />
+    <Resource Include="imgs\bounds_solid.png" />
+    <Resource Include="imgs\cell_merge.png" />
+    <Resource Include="imgs\cell_merge_bak.png" />
+    <Resource Include="imgs\cell_unmerge.png" />
+    <Resource Include="imgs\center_line_bold.png" />
+    <Resource Include="imgs\center_line_dash.png" />
+    <Resource Include="imgs\center_line_dot.png" />
+    <Resource Include="imgs\center_line_solid.png" />
+    <Resource Include="imgs\ColorHS.png" />
+    <Resource Include="imgs\CopyHS.png" />
+    <Resource Include="imgs\CutHS.png" />
+    <Resource Include="imgs\Edit_RedoHS.png" />
+    <Resource Include="imgs\Edit_UndoHS.png" />
+    <Resource Include="imgs\Filter2HS.png" />
+    <Resource Include="imgs\FontDialogHS.png" />
+    <Resource Include="imgs\font_larger.png" />
+    <Resource Include="imgs\font_smaller.png" />
+    <Resource Include="imgs\full_col_select.cur" />
+    <Resource Include="imgs\full_row_select.cur" />
+    <Resource Include="imgs\FunctionHS.png" />
+    <Resource Include="imgs\grid_select.cur" />
+    <Resource Include="imgs\inside_bold.png" />
+    <Resource Include="imgs\inside_dash.png" />
+    <Resource Include="imgs\inside_dot.png" />
+    <Resource Include="imgs\inside_solid.png" />
+    <Resource Include="imgs\inside_solid_32.png" />
+    <Resource Include="imgs\italic.png" />
+    <Resource Include="imgs\LandscapeHH.bmp" />
+    <Resource Include="imgs\left_bottom_bold.png" />
+    <Resource Include="imgs\left_bottom_dash.png" />
+    <Resource Include="imgs\left_bottom_dot.png" />
+    <Resource Include="imgs\left_bottom_solid.png" />
+    <Resource Include="imgs\left_line_bold.png" />
+    <Resource Include="imgs\left_line_dash.png" />
+    <Resource Include="imgs\left_line_dot.png" />
+    <Resource Include="imgs\left_line_solid.png" />
+    <Resource Include="imgs\left_right_blod.png" />
+    <Resource Include="imgs\left_right_dash.png" />
+    <Resource Include="imgs\left_right_dot.png" />
+    <Resource Include="imgs\left_right_solid.png" />
+    <Resource Include="imgs\left_top_bold.png" />
+    <Resource Include="imgs\left_top_dot.png" />
+    <Resource Include="imgs\left_top_solid.png" />
+    <Resource Include="imgs\middle_line_bold.png" />
+    <Resource Include="imgs\middle_line_dash.png" />
+    <Resource Include="imgs\middle_line_dot.png" />
+    <Resource Include="imgs\middle_line_solid.png" />
+    <Resource Include="imgs\NewDocumentHS.png" />
+    <Resource Include="imgs\none_border.png" />
+    <Resource Include="imgs\none_border_32.png" />
+    <Resource Include="imgs\openHS.png" />
+    <Resource Include="imgs\outline_bold.png" />
+    <Resource Include="imgs\outline_dash.png" />
+    <Resource Include="imgs\outline_dot.png" />
+    <Resource Include="imgs\outline_solid.png" />
+    <Resource Include="imgs\outline_solid_32.png" />
+    <Resource Include="imgs\PageWidthHS.png" />
+    <Resource Include="imgs\PasteHS.png" />
+    <Resource Include="imgs\pick_range.cur" />
+    <Resource Include="imgs\PortraitHH.bmp" />
+    <Resource Include="imgs\PrintPreviewHS.png" />
+    <Resource Include="imgs\PropertiesHS.png" />
+    <Resource Include="imgs\RadialChartHS.png" />
+    <Resource Include="imgs\RepeatHS.png" />
+    <Resource Include="imgs\right_bottom_bold.png" />
+    <Resource Include="imgs\right_bottom_dot.png" />
+    <Resource Include="imgs\right_bottom_solid.png" />
+    <Resource Include="imgs\right_line_bold.png" />
+    <Resource Include="imgs\right_line_dash.png" />
+    <Resource Include="imgs\right_line_dot.png" />
+    <Resource Include="imgs\right_line_solid.png" />
+    <Resource Include="imgs\right_top_bold.png" />
+    <Resource Include="imgs\right_top_dot.png" />
+    <Resource Include="imgs\right_top_solid.png" />
+    <Resource Include="imgs\saveHS.png" />
+    <Resource Include="imgs\ShowGridlines2HS.png" />
+    <Resource Include="imgs\slash_left_blod.png" />
+    <Resource Include="imgs\slash_left_dash.png" />
+    <Resource Include="imgs\slash_left_dot.png" />
+    <Resource Include="imgs\slash_left_solid.png" />
+    <Resource Include="imgs\slash_right_blod.png" />
+    <Resource Include="imgs\slash_right_dash.png" />
+    <Resource Include="imgs\slash_right_dot.png" />
+    <Resource Include="imgs\slash_right_solid.png" />
+    <Resource Include="imgs\strikethrough.png" />
+    <Resource Include="imgs\style_brush.png" />
+    <Resource Include="imgs\textwrap.png" />
+    <Resource Include="imgs\toolbar_get_info.png" />
+    <Resource Include="imgs\top_bottom_bold.png" />
+    <Resource Include="imgs\top_bottom_dash.png" />
+    <Resource Include="imgs\top_bottom_dot.png" />
+    <Resource Include="imgs\top_bottom_solid.png" />
+    <Resource Include="imgs\top_line_bold.png" />
+    <Resource Include="imgs\top_line_dash.png" />
+    <Resource Include="imgs\top_line_dot.png" />
+    <Resource Include="imgs\top_line_solid.png" />
+    <Resource Include="imgs\trash.cur" />
+    <Resource Include="imgs\underlinee.png" />
+    <Resource Include="imgs\VSProject_script.bmp" />
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+</Project>
